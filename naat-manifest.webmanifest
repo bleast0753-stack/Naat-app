@@ -1,0 +1,15 @@
+{
+  "id": "./naat-library.html",
+  "name": "Nūr — Naat Library",
+  "short_name": "Nūr",
+  "description": "A personal library for naats, naatkhawns, writers, and favourites.",
+  "start_url": "./naat-library.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f4ed",
+  "theme_color": "#315d49",
+  "icons": [
+    { "src": "naat-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
