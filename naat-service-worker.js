@@ -1,4 +1,4 @@
-const CACHE = "noor-naat-library-v2";
+const CACHE = "noor-naat-library-v3";
 const APP_FILES = [
   "./naat-library.html",
   "./naat-manifest.webmanifest",
