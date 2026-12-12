@@ -71,3 +71,24 @@ authForm.onsubmit = async event => {
     toast(msg.includes('already registered') ? 'That username already exists. Sign in instead.' : msg.includes('Invalid login') ? 'Username or password is incorrect.' : 'Account action failed. Check the Supabase Auth settings.');
   }
 };
+
+
+// Keep one user's private local cache from moving into another account.
+const loadSharedBeforeUserIsolation = loadShared;
+loadShared = async function () {
+  naats = naats.filter(item => !item.owner_id);
+  await loadSharedBeforeUserIsolation();
+};
+
+document.querySelector('#accountButton').onclick = async () => {
+  if (!cloudUser) {
+    authMode = 'signin';
+    updateAuthMode();
+    return showLogin();
+  }
+  if (!confirm(`Sign out ${displayName}?`)) return;
+  const { error } = await cloud.auth.signOut();
+  if (error) return toast('Could not sign out');
+  localStorage.removeItem('noor-display-name');
+  location.reload();
+};
