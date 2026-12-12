@@ -1,8 +1,11 @@
-const CACHE = "noor-naat-library-v1";
+const CACHE = "noor-naat-library-v2";
 const APP_FILES = [
   "./naat-library.html",
   "./naat-manifest.webmanifest",
-  "./naat-icon.svg"
+  "./naat-icon.svg",
+  "./supabase-config.js",
+  "./naat-cloud-ui.js",
+  "./naat-auth.js"
 ];
 
 self.addEventListener("install", event => {
